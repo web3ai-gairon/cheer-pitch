@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ichigo-50: #fff1f5;
+  --color-ichigo-100: #ffe1ea;
+  --color-ichigo-200: #ffc8d8;
+  --color-ichigo-300: #ff9bb7;
+  --color-ichigo-400: #ff6694;
+  --color-ichigo-500: #ff3d80;
+  --color-ichigo-600: #ed1d68;
+  --color-ichigo-700: #c80d57;
+  --color-ichigo-800: #9a0f4c;
+  --color-ichigo-900: #6b0a36;
+  --color-gold-400: #ffd86b;
+  --color-gold-500: #ffd700;
+  --color-gold-600: #d4a017;
+
+  --font-display: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Meiryo", system-ui, sans-serif;
+  --font-gacha: "Fredoka", "M PLUS Rounded 1c", system-ui, sans-serif;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(ellipse at 50% 0%, #260024 0%, #0a0014 60%, #000 100%);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  font-family: var(--font-display);
+  overflow: hidden;
+}
+
+/* Background animated nebula */
+.bg-nebula {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 61, 128, 0.35) 0%, transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.18) 0%, transparent 35%),
+    radial-gradient(circle at 50% 90%, rgba(180, 80, 255, 0.28) 0%, transparent 40%);
+  filter: blur(40px);
+  animation: nebula-shift 18s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes nebula-shift {
+  0%   { transform: translate(0, 0)     scale(1); }
+  50%  { transform: translate(2%, -3%)  scale(1.05); }
+  100% { transform: translate(-3%, 2%)  scale(1.08); }
+}
+
+/* Number ticker with glow */
+.glow-number {
+  text-shadow:
+    0 0 12px rgba(255, 61, 128, 0.9),
+    0 0 32px rgba(255, 61, 128, 0.55),
+    0 0 64px rgba(255, 215, 0, 0.35);
+  font-variant-numeric: tabular-nums;
+}
+
+.glow-gold {
+  text-shadow:
+    0 0 12px rgba(255, 215, 0, 0.95),
+    0 0 32px rgba(255, 215, 0, 0.5);
+}
+
+/* ===== Numbers — solid color + layered drop-shadows (no text-stroke
+   to avoid the overlap-with-glyph-edges artefact users see on small
+   kanji/digit shapes) ===== */
+.gacha-number {
+  font-family: var(--font-gacha);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.005em;
+  line-height: 0.95;
+  color: #ffe27a;
+  text-shadow:
+    0 3px 0 rgba(20, 0, 12, 0.95),
+    0 5px 8px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(255, 200, 90, 0.55),
+    0 0 38px rgba(255, 80, 130, 0.3);
+}
+
+.gacha-number--pink {
+  color: #ff89b8;
+  text-shadow:
+    0 3px 0 rgba(20, 0, 12, 0.95),
+    0 5px 8px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(255, 120, 170, 0.6),
+    0 0 38px rgba(255, 80, 130, 0.4);
+}
+
+.gacha-number-sm {
+  font-family: var(--font-gacha);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.005em;
+  line-height: 1;
+  color: #ffe27a;
+  text-shadow:
+    0 2px 0 rgba(20, 0, 12, 0.9),
+    0 4px 6px rgba(0, 0, 0, 0.45),
+    0 0 12px rgba(255, 200, 90, 0.4);
+}
+
+.metric-number {
+  font-family: var(--font-gacha);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+  text-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.8),
+    0 4px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Section / context label ("TOTAL TAPS" etc) */
+.gacha-label {
+  font-family: "M PLUS Rounded 1c", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  color: #ffe9c8;
+  text-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.85),
+    0 0 10px rgba(255, 180, 80, 0.4);
+}
+
+/* The big strawberry button */
+.berry-btn {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 35% 30%, #ffb1c8 0%, #ff3d80 35%, #c80d57 70%, #6b0a36 100%);
+  box-shadow:
+    inset 0 -16px 30px rgba(0, 0, 0, 0.35),
+    inset 0 12px 30px rgba(255, 255, 255, 0.35),
+    0 20px 60px rgba(255, 61, 128, 0.55),
+    0 0 120px rgba(255, 61, 128, 0.45);
+}
+
+.berry-btn::before {
+  /* Highlight gloss */
+  content: "";
+  position: absolute;
+  inset: 8% 18% auto 18%;
+  height: 28%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 70%);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.berry-btn::after {
+  /* Seeds (radial dots) */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-image:
+    radial-gradient(circle at 25% 55%, #fff3a0 0 3px, transparent 4px),
+    radial-gradient(circle at 50% 65%, #fff3a0 0 3px, transparent 4px),
+    radial-gradient(circle at 75% 55%, #fff3a0 0 3px, transparent 4px),
+    radial-gradient(circle at 35% 80%, #fff3a0 0 3px, transparent 4px),
+    radial-gradient(circle at 65% 80%, #fff3a0 0 3px, transparent 4px),
+    radial-gradient(circle at 30% 38%, #fff3a0 0 3px, transparent 4px),
+    radial-gradient(circle at 70% 38%, #fff3a0 0 3px, transparent 4px);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* Holo shimmer for achievement banner */
+.holo-shimmer {
+  background: linear-gradient(
+    100deg,
+    #ff3d80 0%,
+    #ffd700 25%,
+    #fff 50%,
+    #b48bff 75%,
+    #ff3d80 100%
+  );
+  background-size: 300% 100%;
+  animation: holo-slide 3s linear infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes holo-slide {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+/* Subtle radial vignette overlay */
+.vignette::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.7) 100%);
+  z-index: 1;
+}
+
+/* Particle dot used in tap bursts (legacy fallback) */
+.particle-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, #ffd700 40%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Mobile safe area helpers */
+.safe-top { padding-top: env(safe-area-inset-top); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
